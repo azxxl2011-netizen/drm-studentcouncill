@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRM Studentcouncill</title>
+  <meta name="description" content="ศูนย์รวมข่าวสาร กิจกรรม สภานักเรียน ปฏิทินการศึกษา และบริการนักเรียน โรงเรียนดารุลมาอาเรฟมูลนิธิ อำเภอควนโดน จังหวัดสตูล" />
+  <link rel="icon" type="image/png" href="assets/drm-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed Glassmorphism Header -->
+  <header id="siteHeader" class="site-header">
+    <div class="container-max header-inner">
+      <a href="#home" class="brand-link" data-route="home">
+        <span class="brand-logo-wrap">
+          <img src="assets/drm-logo.png" alt="ตราโรงเรียนดารุลมาอาเรฟมูลนิธิ" />
+        </span>
+        <span>
+          <span class="brand-text-main">SCDRM · สภานักเรียน ด.ร.ม.</span>
+          <span class="brand-text-sub">Darulmaaref School Foundation</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="เมนูหลัก">
+        <a href="#home" class="nav-pill active" data-route="home">หน้าแรก</a>
+        <a href="#activities" class="nav-pill" data-route="activities">กิจกรรมทั้งหมด</a>
+        <a href="#openhouse" class="nav-pill" data-route="openhouse">Open House</a>
+        <a href="#council" class="nav-pill" data-route="council">สภานักเรียน & เลือกตั้ง</a>
+        <a href="#calendar-anchor" class="nav-pill" id="navCalendarJump">ปฏิทินการศึกษา</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btnOpenPortal" type="button" class="btn-portal-header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span id="portalBtnLabel">พอร์ทัลนักเรียน</span>
+        </button>
+        <button id="btnMobileMenu" type="button" class="btn-mobile-menu" aria-label="เปิดเมนู">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <a href="#home" class="nav-pill active" data-route="home">หน้าแรก · ศูนย์รวมข่าวสาร</a>
+    <a href="#activities" class="nav-pill" data-route="activities">ปฏิทินกิจกรรมทั้งหมด</a>
+    <a href="#openhouse" class="nav-pill" data-route="openhouse">DRM  2570</a>
+    <a href="#council" class="nav-pill" data-route="council">สภานักเรียน & ประวัติ 76 ปี</a>
+    <a href="#calendar-anchor" class="nav-pill" id="mobileCalendarJump">ปฏิทินการศึกษา 2569–2570</a>
+  </div>
+
+  <!-- =======================================================================
+       VIEW 1: HOME (matching acstudentcouncil.com architecture)
+       ======================================================================= -->
+  <main id="view-home" class="page-view active">
+    <!-- Cinematic Full-Bleed Hero -->
+    <section class="hero-section">
+      <div id="heroSlidesContainer"></div>
+      <div class="hero-scrim-main"></div>
+      <div class="hero-scrim-side"></div>
+
+      <!-- Subtle 8-Pointed Islamic Geometric Star Ornament -->
+      <svg class="hero-ornament-star" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <g stroke="#f6d365" stroke-width="1.2">
+          <rect x="35" y="35" width="130" height="130" />
+          <rect x="35" y="35" width="130" height="130" transform="rotate(45 100 100)" />
+          <circle cx="100" cy="100" r="82" stroke-dasharray="4 4" />
+          <circle cx="100" cy="100" r="52" />
+        </g>
+      </svg>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow fade-up">
+          <span class="hero-eyebrow-dot"></span>
+          <span>Student Council · Darulmaaref School Foundation</span>
+        </div>
+
+        <h1 class="hero-title fade-up" style="animation-delay: 0.06s">
+          ศรัทธา ความรู้<br />
+          <span class="gold-accent">สู่ผู้นำแห่งอนาคต.</span>
+        </h1>
+
+        <p class="hero-subtitle fade-up" style="animation-delay: 0.12s">
+          ศูนย์กลางข่าวสาร กิจกรรม และเสียงของนักเรียนโรงเรียนดารุลมาอาเรฟมูลนิธิ อำเภอควนโดน จังหวัดสตูล — สืบสานปณิธานปอเนาะหลังแรกของสตูลตั้งแต่ พ.ศ. 2493 สู่วิชาการยุคใหม่
+        </p>
+
+        <div class="hero-cta-row fade-up" style="animation-delay: 0.18s">
+          <a href="#hub" class="btn-pill btn-hero-white">
+            <span>สำรวจกิจกรรม</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#activities" data-route="activities" class="btn-pill btn-hero-glass">
+            ปฏิทินกิจกรรมทั้งหมด
+          </a>
+          <a href="#openhouse" data-route="openhouse" class="btn-pill btn-hero-glass">
+            <span>Open House ✦</span>
+          </a>
+          <a href="https://line.me/R/ti/p/@tae1048l" target="_blank" rel="noreferrer noopener" class="btn-pill btn-line">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+            <span>เพิ่มเพื่อน LINE</span>
+          </a>
+        </div>
+
+        <!-- Heritage & Identity Metrics Strip -->
+        <div class="hero-stats-strip fade-up" style="animation-delay: 0.24s">
+          <div class="hero-stat-item">
+            <span class="hero-stat-value">พ.ศ. 2493</span>
+            <span class="hero-stat-label">ปอเนาะแห่งแรกของสตูล (76 ปี)</span>
+          </div>
+          <span class="hero-stat-divider"></span>
+          <div class="hero-stat-item">
+            <span class="hero-stat-value">อ.1 – ม.6</span>
+            <span class="hero-stat-label">สามัญควบคู่อิสลามศึกษา</span>
+          </div>
+          <span class="hero-stat-divider"></span>
+          <div class="hero-stat-item">
+            <span class="hero-stat-value" id="heroSlideCaption">ห้องเรียนวิชาการและวิทยาศาสตร์ ด.ร.ม.</span>
+            <span class="hero-stat-label">ภาพบรรยากาศจริง · ควนโดน สตูล</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom-fade"></div>
+    </section>
+
+    <!-- Main Hub Container -->
+    <section id="hub" class="container-max hub-section">
+      <!-- 1. Latest Announcements Bento Grid -->
+      <div class="hub-block">
+        <div class="section-header-row">
+          <div>
+            <p class="eyebrow">Latest</p>
+            <h2 class="section-title">ข่าวประชาสัมพันธ์</h2>
+            <p class="section-desc">อัพเดตจากสภานักเรียน ด.ร.ม. — ประกาศ กิจกรรม เกียรติภูมินักเรียน และเรื่องสำคัญของโรงเรียน</p>
+          </div>
+          <a href="#activities" data-route="activities" class="chip-btn">ดูคลังกิจกรรมทั้งหมด →</a>
+        </div>
+        <div id="announcementsBento" class="bento-grid"></div>
+      </div>
+
+      <!-- 2. Upcoming Activities -->
+      <div class="hub-block">
+        <div class="section-header-row">
+          <div>
+            <p class="eyebrow">Upcoming</p>
+            <h2 class="section-title">กิจกรรมที่กำลังจะมาถึง</h2>
+            <p class="section-desc">เข้าร่วมกิจกรรมของสภานักเรียน ออกไปเก็บเกี่ยวประสบการณ์ และรับ E-Ticket ได้ทันที</p>
+          </div>
+          <div id="homeActivityFilters" class="filter-chips"></div>
+        </div>
+        <div id="homeEventsGrid" class="events-grid"></div>
+      </div>
+
+      <!-- 3. Interactive Surveys -->
+      <div class="hub-block">
+        <div>
+          <p class="eyebrow">Surveys</p>
+          <h2 class="section-title">แบบสอบถามความคิดเห็น</h2>
+          <p class="section-desc">ร่วมแสดงความคิดเห็นกับสภานักเรียน — เปิดให้ทุกคนโหวตได้ทันที ไม่ต้องเข้าสู่ระบบ</p>
+        </div>
+        <div id="surveysGrid" class="surveys-grid"></div>
+      </div>
+
+      <!-- 4. Academic Calendar (10-Column Split) -->
+      <div id="calendar-anchor" class="hub-block">
+        <div>
+          <p class="eyebrow">Academic Calendar</p>
+          <h2 class="section-title">ปฏิทินการศึกษา</h2>
+          <p class="section-desc">กำหนดการสอบ กิจกรรมสภานักเรียน การรับสมัครนักเรียน และวันสำคัญในมุมมองเดียว</p>
+        </div>
+
+        <div class="calendar-layout">
+          <div class="card-soft no-hover calendar-card">
+            <div class="cal-header">
+              <h3 id="calMonthTitle" class="cal-month-title">ธันวาคม 2569</h3>
+              <div class="cal-nav-group">
+                <button id="calPrevBtn" type="button" class="cal-icon-btn" aria-label="เดือนก่อนหน้า">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button id="calTodayBtn" type="button" class="cal-today-btn">วันนี้</button>
+                <button id="calNextBtn" type="button" class="cal-icon-btn" aria-label="เดือนถัดไป">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="cal-weekdays">
+              <div>อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div>
+            </div>
+            <div id="calDaysGrid" class="cal-grid"></div>
+
+            <div class="cal-legend">
+              <span class="legend-item"><span class="legend-dot" style="background: var(--cat-holiday)"></span>วันหยุด / วันสำคัญ</span>
+              <span class="legend-item"><span class="legend-dot" style="background: var(--cat-academic)"></span>วิชาการ / สอบ</span>
+              <span class="legend-item"><span class="legend-dot" style="background: var(--cat-activities)"></span>กิจกรรม</span>
+            </div>
+
+            <div id="calSelectedDetail" class="cal-selected-detail"></div>
+          </div>
+
+          <div class="card-soft no-hover calendar-card" style="display:flex;flex-direction:column;">
+            <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:600;">กำหนดการที่ใกล้ถึง</h3>
+            <p style="font-size:0.78rem;color:var(--muted-foreground);margin-top:0.2rem;">ปฏิทินโรงเรียนดารุลมาอาเรฟมูลนิธิ</p>
+            <div id="calUpcomingList" class="cal-upcoming-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Heritage & Executive Council Spotlight -->
+      <div class="hub-block">
+        <div class="heritage-banner islamic-lattice-bg">
+          <div class="heritage-grid">
+            <div>
+              <p class="eyebrow" style="color: var(--gold-light)">Heritage & Student Leadership</p>
+              <h2 class="section-title" style="color:#ffffff; margin-top:0.4rem;">จากปอเนาะหลังแรกของสตูล สู่สภานักเรียนยุคดิจิทัล</h2>
+              <p style="margin-top:0.9rem; color:rgba(255,255,255,0.86); font-size:0.95rem; line-height:1.7;">
+                นับตั้งแต่ปี พ.ศ. 2493 ที่ <strong>ฮัจญีมูฮัมหมัดซีเกร นาปาเลน</strong> ก่อตั้งโรงเรียนดารุลมาอาเรฟ ผ่านการสืบสานโดย <strong>นายมะหะหมัด นาปาเลน</strong> สู่การบริหารปัจจุบันโดย <strong>ดร.อ๊ะหมาด นาปาเลน</strong> — สภานักเรียน ด.ร.ม. ภาคภูมิใจที่ได้เป็นพลังขับเคลื่อนกิจกรรมเยาวชน ทั้งวิชาการ ศาสนา กีฬา และจิตอาสา
+              </p>
+              <div style="margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
+                <a href="#council" data-route="council" class="btn-pill btn-hero-white">ดูโครงสร้างสภานักเรียน & เลือกตั้ง 2570 →</a>
+                <a href="#openhouse" data-route="openhouse" class="btn-pill btn-hero-glass">ชมงาน DRM Open House</a>
+              </div>
+            </div>
+            <div id="heritageDeptPreview" class="dept-mini-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Feedback & LINE Official Split (1.4fr / 1fr) -->
+      <div>
+        <div>
+          <p class="eyebrow">Feedback</p>
+          <h2 class="section-title">แจ้งปัญหา / ข้อเสนอแนะ</h2>
+          <p class="section-desc">พบปัญหาภายในโรงเรียน หรืออยากเสนอไอเดียกิจกรรมใหม่ให้สภานักเรียน? ส่งเรื่องถึงเราได้ที่นี่</p>
+        </div>
+
+        <div class="feedback-grid">
+          <form id="feedbackForm" class="card-soft no-hover form-card">
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="fbName">ชื่อ–นามสกุล</label>
+                <input id="fbName" class="field-input" type="text" maxlength="100" placeholder="ชื่อของคุณ (หรือนามแฝง)" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="fbEmail">อีเมล หรือเบอร์ติดต่อกลับ</label>
+                <input id="fbEmail" class="field-input" type="text" maxlength="255" placeholder="student@drmsatun.ac.th" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="fbCategory">ประเภทเรื่องที่แจ้ง</label>
+                <select id="fbCategory" class="field-select">
+                  <option value="ข้อเสนอแนะกิจกรรมสภา">ข้อเสนอแนะกิจกรรมสภา</option>
+                  <option value="สถานที่และสิ่งอำนวยความสะดวก">สถานที่และสิ่งอำนวยความสะดวก</option>
+                  <option value="วิชาการและแนะแนว TCAS">วิชาการและแนะแนว TCAS</option>
+                  <option value="กีฬาและสวัสดิการนักเรียน">กีฬาและสวัสดิการนักเรียน</option>
+                  <option value="อื่นๆ">อื่นๆ</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="fbSubject">หัวข้อ</label>
+                <input id="fbSubject" class="field-input" type="text" maxlength="150" placeholder="สรุปสั้น ๆ" required />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="fbDetails">รายละเอียด</label>
+              <textarea id="fbDetails" class="field-textarea" rows="5" maxlength="3000" placeholder="อธิบายปัญหาหรือข้อเสนอแนะของคุณถึงคณะกรรมการสภานักเรียน ด.ร.ม." required></textarea>
+              <p style="text-align:right;font-size:0.75rem;color:var(--muted-foreground)"><span id="fbCharCount">0</span> / 3,000</p>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
+              <button type="submit" class="btn-pill btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                <span>ส่งเรื่องถึงสภานักเรียน</span>
+              </button>
+              <span id="fbSavedCount" style="font-size:0.78rem;color:var(--muted-foreground)"></span>
+            </div>
+          </form>
+
+          <div class="card-soft no-hover line-card islamic-lattice-bg">
+            <div>
+              <span class="pill-badge pill-primary">ติดต่อด่วนกับโรงเรียน & สภานักเรียน</span>
+              <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;margin-top:0.85rem;">ติดต่อเราทาง LINE Official</h3>
+              <p style="margin-top:0.55rem;font-size:0.9rem;color:var(--muted-foreground);line-height:1.65;">
+                อยากสอบถามเรื่องการรับสมัคร ม.1 / ม.4 กิจกรรมสภานักเรียน หรือประสานงานแบบรวดเร็ว? เพิ่มเพื่อน LINE Official Account ของโรงเรียน (@tae1048l) หรือติดต่อสำนักงานโรงเรียนได้โดยตรง
+              </p>
+
+              <div style="margin-top:1.25rem;display:flex;flex-direction:column;gap:0.65rem;font-size:0.86rem;color:var(--secondary-foreground);">
+                <div><strong>โทรศัพท์ / โทรสาร:</strong> 074-795243</div>
+                <div><strong>อีเมล:</strong> khairiyah_satun@hotmail.com</div>
+                <div><strong>ที่ตั้ง:</strong> 115 หมู่ 8 ถ.สมันตรัฐวิถี ต.ควนสตอ อ.ควนโดน จ.สตูล 91160</div>
+              </div>
+            </div>
+
+            <a href="https://line.me/R/ti/p/@tae1048l" target="_blank" rel="noreferrer noopener" class="btn-pill btn-line" style="width:100%;padding:0.9rem;">
+              <span>เพิ่มเพื่อน LINE @tae1048l</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       VIEW 2: ALL ACTIVITIES DIRECTORY (#activities)
+       ======================================================================= -->
+  <main id="view-activities" class="page-view">
+    <section class="subpage-hero islamic-lattice-bg">
+      <div class="container-max">
+        <p class="eyebrow" style="color:var(--gold-light)">All Activities & Events</p>
+        <h1 class="hero-title" style="font-size:2.4rem; margin-top:0.4rem;">ปฏิทินและคลังกิจกรรมทั้งหมด</h1>
+        <p class="hero-subtitle" style="margin-top:0.75rem;">
+          ค้นหาและลงทะเบียนเข้าร่วมกิจกรรมของสภานักเรียน โรงเรียนดารุลมาอาเรฟมูลนิธิ พร้อมรับบัตร E-Ticket ดิจิทัลสำหรับเช็กอินหน้างาน
+        </p>
+      </div>
+    </section>
+
+    <section class="container-max hub-section">
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;">
+          <input id="activitiesSearchInput" type="search" class="field-input" style="max-width:24rem;" placeholder="ค้นหาชื่อกิจกรรม, สถานที่, หัวข้อ..." />
+          <div id="allActivityFilters" class="filter-chips"></div>
+        </div>
+        <div id="allEventsGrid" class="events-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       VIEW 3: DRM OPEN HOUSE 2570 (#openhouse)
+       ======================================================================= -->
+  <main id="view-openhouse" class="page-view">
+    <section class="subpage-hero islamic-lattice-bg">
+      <div class="container-max">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(290px, 1fr));gap:2.5rem;align-items:center;">
+          <div>
+            <div style="display:inline-flex;align-items:center;gap:0.65rem;margin-bottom:1rem;">
+              <img src="assets/drm-logo.png" alt="ตราโรงเรียนดารุลมาอาเรฟมูลนิธิ" style="width:3rem;height:3rem;border-radius:9999px;background:#fff;padding:3px;" />
+              <span class="eyebrow" style="color:var(--gold-light)">DRM Open House 2570</span>
+            </div>
+            <h1 class="hero-title" style="font-size:2.6rem;">เปิดบ้านวิชาการ<br /><span class="gold-accent">และวิถีอิสลาม ด.ร.ม.</span></h1>
+            <p class="hero-subtitle" style="margin-top:0.85rem;">
+              วันเสาร์ที่ 16 มกราคม 2570 · 08:30 – 15:30 น.<br />
+              ณ หอประชุมมัสยิดอบูบักรฺ อัศศิดดีก และอาคารเรียนโรงเรียนดารุลมาอาเรฟมูลนิธิ อ.ควนโดน จ.สตูล
+            </p>
+            <div style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <button type="button" id="btnRegisterOpenHouse" class="btn-pill btn-hero-white">ลงทะเบียนรับ E-Ticket เข้างาน →</button>
+              <a href="https://mis.drmsatun.ac.th/" target="_blank" rel="noreferrer noopener" class="btn-pill btn-hero-glass">ข้อมูลสมัครเรียน ม.1 / ม.4 (MIS)</a>
+            </div>
+          </div>
+
+          <div class="openhouse-hero-media">
+            <img src="assets/yt-campus.jpg" alt="คีย์วิชวลงาน DRM Open House" style="width:100%;aspect-ratio:16/10;object-fit:cover;" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-max hub-section">
+      <div class="hub-block">
+        <p class="eyebrow">Highlights</p>
+        <h2 class="section-title">4 โซนเรียนรู้และไฮไลท์ภายในงาน</h2>
+        <p class="section-desc">สัมผัสหลักสูตรบูรณาการศาสนาอิสลามควบคู่สามัญ พร้อมฐานปฏิบัติการจากพี่ๆ สภานักเรียน ด.ร.ม.</p>
+        <div id="openHouseZonesGrid" class="zones-grid"></div>
+      </div>
+
+      <div class="hub-block">
+        <p class="eyebrow">Schedule</p>
+        <h2 class="section-title">กำหนดการตลอดทั้งวัน</h2>
+        <div id="openHouseScheduleList" class="timeline-list"></div>
+      </div>
+
+      <div class="card-soft no-hover" style="padding:2rem;display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:2rem;align-items:center;">
+        <div>
+          <p class="eyebrow">Location & Directions</p>
+          <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:600;margin-top:0.4rem;">การเดินทางสู่โรงเรียนดารุลมาอาเรฟมูลนิธิ</h3>
+          <p style="margin-top:0.75rem;font-size:0.92rem;color:var(--muted-foreground);">
+            ตั้งอยู่เลขที่ 115 หมู่ที่ 8 บ้านเกาะนารอบ ถนนสมันตรัฐวิถี (ทางหลวง 4184) ตำบลควนสตอ อำเภอควนโดน จังหวัดสตูล 91160 สะดวกต่อการเดินทางทั้งจากตัวเมืองสตูลและด่านวังประจัน
+          </p>
+          <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+            <a href="https://www.google.com/maps/search/?api=1&query=โรงเรียนดารุลมาอาเรฟมูลนิธิ+อำเภอควนโดน+จังหวัดสตูล" target="_blank" rel="noreferrer noopener" class="btn-pill btn-primary">เปิดใน Google Maps ↗</a>
+            <a href="https://mis.drmsatun.ac.th/" target="_blank" rel="noreferrer noopener" class="btn-pill" style="border:1px solid var(--border)">ระบบสารสนเทศโรงเรียน (MIS)</a>
+          </div>
+        </div>
+        <div style="border-radius:1.25rem;overflow:hidden;border:1px solid var(--border);">
+          <img src="assets/clean-drm-masjid.jpg" alt="อาคารมัสยิดอบูบักรฺ อัศศิดดีก และป้ายโรงเรียนดารุลมาอาเรฟมูลนิธิ" style="width:100%;aspect-ratio:4/3;object-fit:cover;" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       VIEW 4: COUNCIL STRUCTURE, HERITAGE & ELECTION 2570 (#council)
+       ======================================================================= -->
+  <main id="view-council" class="page-view">
+    <section class="subpage-hero islamic-lattice-bg">
+      <div class="container-max">
+        <p class="eyebrow" style="color:var(--gold-light)">Student Council & 76 Years Heritage</p>
+        <h1 class="hero-title" style="font-size:2.4rem;margin-top:0.4rem;">โครงสร้างสภานักเรียน & เกียรติภูมิ ด.ร.ม.</h1>
+        <p class="hero-subtitle" style="margin-top:0.75rem;">
+          จากปอเนาะหลังแรกของจังหวัดสตูลในปี พ.ศ. 2493 สู่ระบบสภานักเรียนที่ขับเคลื่อนพลังสร้างสรรค์ ภาวะผู้นำ และความสามัคคีของลูกดารุลมาอาเรฟ
+        </p>
+      </div>
+    </section>
+
+    <section class="container-max hub-section">
+      <!-- Timeline -->
+      <div class="hub-block">
+        <p class="eyebrow">History</p>
+        <h2 class="section-title">เส้นทางประวัติศาสตร์ พ.ศ. 2493 – ปัจจุบัน</h2>
+        <div id="heritageTimelineList" class="timeline-list"></div>
+      </div>
+
+      <!-- 6 Ministries -->
+      <div class="hub-block">
+        <p class="eyebrow">Organization</p>
+        <h2 class="section-title">6 ฝ่ายงานขับเคลื่อนสภานักเรียน ด.ร.ม.</h2>
+        <div id="councilDeptsGrid" class="zones-grid" style="grid-template-columns:repeat(auto-fit, minmax(270px, 1fr));"></div>
+      </div>
+
+      <!-- Election 2570 Digital Application & Canvas Signature Preview -->
+      <div class="card-soft no-hover" style="padding:2rem;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(290px, 1fr));gap:2rem;align-items:start;">
+          <div>
+            <span class="pill-badge pill-gold">การเลือกตั้งประธานสภานักเรียน ประจำปีการศึกษา 2570</span>
+            <h2 class="section-title" style="font-size:1.75rem;margin-top:0.75rem;">แบบฟอร์มยื่นสมัครและลงลายมือชื่อดิจิทัล</h2>
+            <p style="margin-top:0.65rem;font-size:0.9rem;color:var(--muted-foreground);">
+              นักเรียนชั้น ม.4 – ม.5 ที่มีความประพฤติดี มีจิตอาสา และมุ่งมั่นพัฒนาโรงเรียนดารุลมาอาเรฟมูลนิธิ สามารถทดลองกรอกคุณสมบัติและลงลายมือชื่อผู้สมัครรับเลือกตั้งได้ทันที
+            </p>
+            <ul style="margin-top:1.1rem;padding-left:1.2rem;font-size:0.88rem;color:var(--secondary-foreground);display:flex;flex-direction:column;gap:0.45rem;">
+              <li>กำลังศึกษาในระดับชั้นมัธยมศึกษาปีที่ 4 หรือ 5 โรงเรียนดารุลมาอาเรฟมูลนิธิ</li>
+              <li>ปฏิบัติตนตามหลักศาสนาอิสลามและระเบียบโรงเรียนอย่างเคร่งครัด</li>
+              <li>มีผลการเรียนเฉลี่ยสะสม (GPAX) ไม่ต่ำกว่า 2.50 และไม่เคยถูกลงโทษทางวินัย</li>
+              <li>มีวิสัยทัศน์สร้างสรรค์กิจกรรมเพื่อส่วนรวมและสังคม</li>
+            </ul>
+          </div>
+
+          <form id="electionPreviewForm" style="display:flex;flex-direction:column;gap:0.9rem;">
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="elName">ชื่อผู้สมัคร (พรรค/อิสระ)</label>
+                <input id="elName" class="field-input" type="text" placeholder="เช่น นายมูฮัมหมัด อับดุลเลาะ" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="elClass">ระดับชั้น</label>
+                <select id="elClass" class="field-select">
+                  <option value="ม.5/1">มัธยมศึกษาปีที่ 5/1</option>
+                  <option value="ม.5/2">มัธยมศึกษาปีที่ 5/2</option>
+                  <option value="ม.5/3">มัธยมศึกษาปีที่ 5/3</option>
+                  <option value="ม.4">มัธยมศึกษาปีที่ 4</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="elPolicy">นโยบายหลักที่ต้องการผลักดัน</label>
+              <input id="elPolicy" class="field-input" type="text" placeholder="เช่น พัฒนามุศ็อลลา + จัดแข่งขัน Mahabbah Games" required />
+            </div>
+            <div class="field-group">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <label class="field-label">ลงลายมือชื่อผู้สมัคร (ใช้เมาส์หรือนิ้วเขียน)</label>
+                <button type="button" id="btnClearSig" style="font-size:0.76rem;color:var(--primary);font-weight:600;">ล้างลายเซ็น</button>
+              </div>
+              <div class="signature-pad-wrap">
+                <canvas id="signatureCanvas" width="520" height="150"></canvas>
+              </div>
+            </div>
+            <button type="submit" class="btn-pill btn-primary">บันทึกคำขอลงสมัครตัวอย่าง</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER (3-Column Structure matching acstudentcouncil.com)
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="container-max">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <img src="assets/drm-logo.png" alt="โลโก้โรงเรียนดารุลมาอาเรฟมูลนิธิ" style="width:2.75rem;height:2.75rem;border-radius:9999px;background:#fff;padding:2px;box-shadow:var(--shadow-soft);" />
+            <div>
+              <strong style="display:block;font-size:0.95rem;">สภานักเรียน โรงเรียนดารุลมาอาเรฟมูลนิธิ</strong>
+              <span style="display:block;font-size:0.78rem;color:var(--muted-foreground);">Student Council · Darulmaaref School Foundation</span>
+            </div>
+          </div>
+
+          <ul class="footer-list" style="margin-top:1.25rem;">
+            <li>115 หมู่ที่ 8 ถนนสมันตรัฐวิถี ตำบลควนสตอ<br />อำเภอควนโดน จังหวัดสตูล 91160</li>
+            <li>โทรศัพท์ / โทรสาร: 074-795243</li>
+            <li><a href="https://line.me/R/ti/p/@tae1048l" target="_blank" rel="noreferrer noopener">LINE Official @tae1048l</a></li>
+          </ul>
+
+          <div class="social-row">
+            <a href="https://www.facebook.com/search/top?q=%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%94%E0%B8%B2%E0%B8%A3%E0%B8%B8%E0%B8%A5%E0%B8%A1%E0%B8%B2%E0%B8%AD%E0%B8%B2%E0%B9%80%E0%B8%A3%E0%B8%9F%E0%B8%A1%E0%B8%B9%E0%B8%A5%E0%B8%99%E0%B8%B4%E0%B8%98%E0%B8%B4" target="_blank" rel="noreferrer noopener" class="social-circle" aria-label="Facebook">FB</a>
+            <a href="https://line.me/R/ti/p/@tae1048l" target="_blank" rel="noreferrer noopener" class="social-circle" aria-label="LINE">LINE</a>
+            <a href="https://mis.drmsatun.ac.th/" target="_blank" rel="noreferrer noopener" class="social-circle" aria-label="MIS Portal">MIS</a>
+            <a href="https://www.youtube.com/watch?v=5dDIEZtwAYE" target="_blank" rel="noreferrer noopener" class="social-circle" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">ช่องทางอื่นๆ ของโรงเรียน</h4>
+          <ul class="footer-list">
+            <li><a href="https://mis.drmsatun.ac.th/" target="_blank" rel="noreferrer noopener">ระบบสารสนเทศโรงเรียน & รับสมัคร (MIS) ↗</a></li>
+            <li><a href="https://std.drmsatun.ac.th/" target="_blank" rel="noreferrer noopener">ระบบสารสนเทศผู้เรียน (STD Portal) ↗</a></li>
+            <li><a href="https://www.facebook.com/search/top?q=%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%94%E0%B8%B2%E0%B8%A3%E0%B8%B8%E0%B8%A5%E0%B8%A1%E0%B8%B2%E0%B8%AD%E0%B8%B2%E0%B9%80%E0%B8%A3%E0%B8%9F%E0%B8%A1%E0%B8%B9%E0%B8%A5%E0%B8%99%E0%B8%B4%E0%B8%98%E0%B8%B4" target="_blank" rel="noreferrer noopener">FB: โรงเรียนดารุลมาอาเรฟมูลนิธิ (มัธยม) ↗</a></li>
+            <li><a href="https://www.facebook.com/search/top?q=%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%94%E0%B8%B2%E0%B8%A3%E0%B8%B8%E0%B8%A5%E0%B8%A1%E0%B8%B2%E0%B8%AD%E0%B8%B2%E0%B9%80%E0%B8%A3%E0%B8%9F%E0%B8%A1%E0%B8%B9%E0%B8%A5%E0%B8%99%E0%B8%B4%E0%B8%98%E0%B8%B4%20-%20%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%81%E0%B8%AD%E0%B8%99%E0%B8%B8%E0%B8%9A%E0%B8%B2%E0%B8%A5-%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%96%E0%B8%A1%E0%B8%A8%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2" target="_blank" rel="noreferrer noopener">FB: แผนกอนุบาล-ประถมศึกษา ด.ร.ม. ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">พอร์ทัลสภานักเรียน</h4>
+          <ul class="footer-list">
+            <li>เข้าสู่ระบบด้วยบัญชีนักเรียน ด.ร.ม. (@drmsatun.ac.th) เพื่อดูบัตร E-Ticket และประวัติกิจกรรม</li>
+            <li style="margin-top:0.5rem;">
+              <button type="button" id="footerOpenPortal" class="btn-pill" style="background:var(--foreground);color:#ffffff;padding:0.58rem 1.15rem;font-size:0.8rem;">
+                เข้าสู่ระบบนักเรียน →
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2569 สภานักเรียน โรงเรียนดารุลมาอาเรฟมูลนิธิ · Student Council Darulmaaref School Foundation</p>
+        <p>مؤسسة مدرسة دار المعارف · อำเภอควนโดน จังหวัดสตูล</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       MODALS (Announcement Carousel, Activity Detail, Registration & E-Ticket, Portal)
+       ======================================================================= -->
+  <div id="globalModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="globalModalContent" class="modal-dialog"></div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
